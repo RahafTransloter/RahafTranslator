@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahaf – خدمات الترجمة والمرافقة للمواعيد</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05040a;
+            --accent: #ff2e9f;
+            --accent2: #b44bff;
+            --text-main: #ffffff;
+            --text-soft: #c9c9d4;
+            --card-bg: rgba(15, 15, 30, 0.96);
+            --border-soft: rgba(255, 255, 255, 0.12);
+            --radius-xl: 22px;
+            --radius-lg: 16px;
+            --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', system-ui, sans-serif;
+            background: radial-gradient(circle at top, #2a1038 0, #05040a 45%, #020108 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.6;
+            z-index: -2;
+        }
+
+        .orb-1 {
+            width: 420px;
+            height: 420px;
+            background: #ff2e9f;
+            top: -120px;
+            right: -80px;
+        }
+
+        .orb-2 {
+            width: 520px;
+            height: 520px;
+            background: #b44bff;
+            bottom: -160px;
+            left: -120px;
+        }
+
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 26px 18px 80px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 20% 0, #ffffff 0, #ff2e9f 40%, #b44bff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #05040a;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .brand-text span:first-child {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .brand-text span:last-child {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        nav a {
+            font-size: 13px;
+            text-decoration: none;
+            color: var(--text-soft);
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: 0.25s ease;
+        }
+
+        nav a:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+            gap: 26px;
+            margin-bottom: 32px;
+        }
+
+        .card {
+            border-radius: var(--radius-xl);
+            background: var(--card-bg);
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--shadow-soft);
+            padding: 22px 20px;
+            backdrop-filter: blur(22px);
+        }
+
+        .hero-title {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #ffffff, #ffb3dd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: var(--text-soft);
+            margin-bottom: 18px;
+        }
+
+        .hero-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.03);
+            color: #ffb3dd;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            padding: 9px 18px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #05040a;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-secondary {
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            font-size: 13px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .profile-card {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 26px;
+            background: conic-gradient(from 210deg, var(--accent), var(--accent2), #ffffff, var(--accent));
+            padding: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            background: radial-gradient(circle at 30% 0, #ffffff 0, #ffb3dd 30%, #1b1030 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: #05040a;
+        }
+
+        .profile-card h2 {
+            margin-bottom: 4px;
+            font-size: 20px;
+        }
+
+        .profile-card p {
+            font-size: 13px;
+            color: var(--text-soft);
+            margin-bottom: 8px;
+        }
+
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 11px;
+        }
+
+        .profile-tag {
+            padding: 3px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.02);
+            color: #ffb3dd;
+        }
+
+        section {
+            margin-top: 28px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .section-header h3 {
+            font-size: 18px;
+        }
+
+        .section-header span {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .mini-card {
+            border-radius: var(--radius-lg);
+            background: rgba(10, 10, 25, 0.96);
+            border: 1px solid var(--border-soft);
+            padding: 14px 14px 16px;
+            font-size: 14px;
+            color: var(--text-soft);
+        }
+
+        .mini-card h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .list li {
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .highlight {
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px dashed rgba(255, 255, 255, 0.25);
+            font-size: 13px;
+            color: #ffb3dd;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .contact-info div {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            color: var(--text-soft);
+        }
+
+        .contact-value {
+            font-size: 15px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .contact-form label {
+            font-size: 13px;
+            color: var(--text-soft);
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 7px 9px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(5, 5, 15, 0.9);
+            color: #ffffff;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: #ffb3dd;
+        }
+
+        .contact-form textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .whatsapp-fab {
+            position: fixed;
+            left: 18px;
+            bottom: 18px;
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #05040a;
+            font-size: 26px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            z-index: 20;
+            text-decoration: none;
+        }
+
+        .whatsapp-fab::after {
+            content: "تواصل عبر واتساب";
+            position: absolute;
+            left: 64px;
+            bottom: 10px;
+            white-space: nowrap;
+            background: #05040a;
+            color: #ffffff;
+            font-size: 11px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            opacity: 0;
+            transform: translateY(4px);
+            pointer-events: none;
+            transition: 0.25s ease;
+        }
+
+        .whatsapp-fab:hover::after {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--text-soft);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .grid-2 {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <div class="page">
+
+        <header>
+            <div class="brand">
+                <div class="brand-logo">R</div>
+                <div class="brand-text">
+                    <span>Rahaf</span>
+                    <span>خدمات الترجمة والمرافقة للمواعيد</span>
+                </div>
+            </div>
+            <nav>
+                <a href="#services">الخدمات</a>
+                <a href="#contact">التواصل والمواعيد</a>
+            </nav>
+        </header>
+
+        <main>
+            <!-- HERO -->
+            <section class="hero">
+                <div class="card">
+                    <h1 class="hero-title">
+                        <span>Rahaf</span> – ترجمة، تعبئة أوراق، ومرافقة للمواعيد
+                    </h1>
+
+                    <p class="hero-sub">
+                        أقدّم خدمات ترجمة بين العربية والألمانية، ومساعدة في تعبئة جميع الأوراق الرسمية،
+                        بالإضافة إلى مرافقة شخصية إلى المواعيد في الدوائر الحكومية، الأطباء، المدارس وغيرها –
+                        بخدمة محترفة، واضحة، وإنسانية.
+                    </p>
+
+                    <div class="hero-badges">
+                        <span class="badge">ترجمة عربية – ألمانية</span>
+                        <span class="badge">تعبئة استمارات رسمية</span>
+                        <span class="badge">مرافقة شخصية للمواعيد</span>
+                        <span class="badge">حجز وتنظيم المواعيد</span>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="scrollToSection('contact')">
+                            حجز موعد الآن
+                        </button>
+                        <a class="btn-secondary" href="https://wa.me/491777540267" target="_blank">
+                            تواصل مباشرة عبر واتساب
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card profile-card">
+                    <div class="avatar">
+                        <div class="avatar-inner">R</div>
+                    </div>
+                    <div>
+                        <h2>Rahaf</h2>
+                        <p>
+                            أتحدث العربية والألمانية، وأفهم صعوبة التعامل مع الأوراق والمواعيد في ألمانيا.
+                            لذلك أقدّم خدمة واضحة، محترفة، وبأسلوب بسيط يساعدك خطوة بخطوة، مع احترام كامل
+                            لخصوصيتك وظروفك.
+                        </p>
+                        <div class="profile-tags">
+                            <span class="profile-tag">عربية – ألمانية</span>
+                            <span class="profile-tag">مرافقة شخصية</span>
+                            <span class="profile-tag">خدمة موثوقة</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SERVICES -->
+            <section id="services">
+                <div class="section-header">
+                    <h3>الخدمات</h3>
+                    <span>جميع الخدمات تتم فقط بعد الاتفاق على موعد مسبق</span>
+                </div>
+
+                <div class="grid-2">
+                    <div class="mini-card">
+                        <h4>الترجمة وشرح الأوراق</h4>
+                        <ul class="list">
+                            <li>✔ ترجمة عربية – ألمانية والعكس</li>
+                            <li>✔ شرح الرسائل من الدوائر الحكومية والجهات الرسمية</li>
+                            <li>✔ توضيح محتوى العقود والوثائق المهمة</li>
+                        </ul>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>تعبئة الاستمارات والأوراق</h4>
+                        <ul class="list">
+                            <li>✔ تعبئة استمارات Jobcenter و Ausländerbehörde</li>
+                            <li>✔ أوراق المدرسة، الروضة، التأمين الصحي وغيرها</li>
+                            <li>✔ كتابة الطلبات والرسائل الرسمية عند الحاجة</li>
+                        </ul>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>مرافقة شخصية للمواعيد</h4>
+                        <ul class="list">
+                            <li>✔ مرافقة إلى الدوائر الحكومية والبلدية</li>
+                            <li>✔ مرافقة إلى الأطباء والمستشفيات</li>
+                            <li>✔ مرافقة إلى المدارس، الروضة، والجهات الأخرى</li>
+                        </ul>
+                        <div class="highlight">
+                            المرافقة تتم فقط بعد تحديد موعد واضح والاتفاق على الوقت والمكان مسبقًا.
+                        </div>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>حجز وتنظيم المواعيد</h4>
+                        <ul class="list">
+                            <li>✔ حجز مواعيد للدوائر الرسمية عبر الإنترنت</li>
+                            <li>✔ تنظيم المواعيد حسب حاجتك وظروفك</li>
+                            <li>✔ تذكير بالمواعيد المتفق عليها</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact">
+                <div class="section-header">
+                    <h3>التواصل وحجز المواعيد</h3>
+                    <span>الرجاء حجز موعد مسبق قبل الحضور</span>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="card">
+                        <div class="contact-info">
+                            <div>
+                                <div class="contact-label">رقم الهاتف:</div>
+                                <div class="contact-value">01777540267</div>
+                            </div>
+                            <div>
+                                <div class="contact-label">البريد الإلكتروني:</div>
+                                <div class="contact-value">rahafkasim29.11@gmail.com</div>
+                            </div>
+                            <div>
+                                <div class="contact-label">ملاحظة:</div>
+                                <div class="contact-value">
+                                    يتم تحديد جميع المواعيد مسبقًا عبر الهاتف أو واتساب أو البريد الإلكتروني.
+                                    الرجاء عدم الحضور بدون موعد متفق عليه.
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="contact-form"
+                            onsubmit="event.preventDefault(); alert('تم إرسال طلب الموعد (نموذج تجريبي، يمكن ربطه لاحقًا ببريد إلكتروني أو نظام حقيقي).');">
+                            <div>
+                                <label>الاسم الكامل</label>
+                                <input type="text" required>
+                            </div>
+                            <div>
+                                <label>رقم الهاتف</label>
+                                <input type="text" required>
+                            </div>
+                            <div>
+                                <label>نوع الموعد المطلوب</label>
+                                <select required>
+                                    <option>موعد مع Jobcenter</option>
+                                    <option>موعد مع Ausländerbehörde</option>
+                                    <option>موعد طبي / مستشفى</option>
+                                    <option>موعد في المدرسة / الروضة</option>
+                                    <option>موعد آخر</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>وصف مختصر عن حاجتك</label>
+                                <textarea required></textarea>
+                            </div>
+                            <button class="btn-primary" type="submit">
+                                إرسال طلب الموعد
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="mini-card">
+                        <h4>أفضل طريقة للتواصل</h4>
+                        <p>
+                            أسرع طريقة للتواصل هي عبر واتساب أو الاتصال المباشر على الرقم المذكور.
+                            يمكنك أيضًا إرسال بريد إلكتروني مع شرح قصير عن حاجتك، وسيتم الرد عليك في أقرب وقت ممكن.
+                        </p>
+                        <div class="highlight">
+                            الرجاء عدم إرسال بيانات حساسة جدًا عبر الرسائل، يمكن مناقشتها شخصيًا في الموعد.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>© 2026 Rahaf – جميع الحقوق محفوظة</span>
+            <span>موقع شخصي لخدمات الترجمة والمرافقة للمواعيد</span>
+        </footer>
+    </div>
+
+    <a class="whatsapp-fab" href="https://wa.me/491777540267" target="_blank" title="WhatsApp">
+        ☏
+    </a>
+
+    <script>
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            window.scrollTo({
+                top: el.offsetTop - 60,
+                behavior: "smooth"
+            });
+        }
+    </script>
+
+</body>
+
+</html>
